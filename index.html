@@ -51,18 +51,37 @@
               Kepada Bapak/Ibu/Saudara/i.
               <span class="cover__guest-name" id="guest-name"></span>
             </p>
-            <a class="cover__button" href="#detail-acara">Buka Undangan</a>
+            <a class="cover__button" href="#detail-acara">
+              <svg
+                class="cover__button-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M12.674 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4.675" />
+                <path d="m2 7 9 5.701a2 2 0 0 0 2 0l1.084-.686" />
+                <circle cx="19" cy="7" r="3" />
+              </svg>
+              <span>Buka Undangan</span>
+            </a>
           </div>
         </section>
 
         <section class="details" id="detail-acara" aria-labelledby="details-title">
-          <img class="details__ornament" src="assets/decor/decor-rose-border.png" alt="" aria-hidden="true">
-          <img
-            class="details__ornament details__ornament--bottom"
-            src="assets/decor/decor-rose-border.png"
-            alt=""
-            aria-hidden="true"
-          >
+          <div class="details__ornament-layer details__ornament-layer--top" aria-hidden="true">
+            <img class="details__ornament" src="assets/decor/decor-rose-border.png" alt="">
+          </div>
+          <div class="details__ornament-layer details__ornament-layer--bottom" aria-hidden="true">
+            <img class="details__ornament" src="assets/decor/decor-rose-border.png" alt="">
+          </div>
           <div class="details__content">
             <img
               class="details__photo"
@@ -70,34 +89,78 @@
               alt="Adela dan Lino berfoto bersama"
             >
             <p class="details__eyebrow">The Wedding of</p>
-            <h2 class="details__names" id="details-title">Adela &amp; Lino</h2>
+            <h2 class="details__names" id="details-title" aria-label="Adela &amp; Lino">
+              <span class="details__names-measure" aria-hidden="true">Adela &amp; Lino</span>
+              <span class="details__names-typed" aria-hidden="true">Adela &amp; Lino</span>
+            </h2>
             <p class="details__date">
               <time datetime="2027-01-30">Sabtu, 30 Januari 2027</time>
             </p>
             <div class="details__divider" aria-hidden="true"><span>❧</span></div>
-            <a class="details__button" href="#jadwal-acara">Save the Date</a>
+            <a
+              class="details__button"
+              href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The%20Wedding%20of%20Adela%20%26%20Lino&amp;dates=20270130T110000%2F20270130T140000&amp;ctz=Asia%2FJakarta&amp;location=-6.4872147%2C106.8566212&amp;details=Akad%20Nikah%3A%2008.00-09.30%20WIB.%20Resepsi%3A%2010.00-14.00%20WIB.%20Lokasi%3A%20Gedung%20Serbaguna%2C%20Jl.%20Mawar%20No.%2010%2C%20Jakarta.%20Peta%20lokasi%3A%20https%3A%2F%2Fwww.google.com%2Fmaps%2Fplace%2FGedung%2BSerbaguna%2C%2BJl.%2BMawar%2BNo.%2B10%2C%2BJakarta%2Fdata%3D!4m7!3m6!1s0x2e69c1f4744dd489%3A0xaedae38f152b5a63!8m2!3d-6.4872147!4d106.8566212!16s%252Fg%252F11qwrfx1n6!19sChIJidRNdPTBaS4RY1orFY_j2q4"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Save the Date</a>
+            <a
+              class="details__scroll-cue"
+              href="#ayat-arrum"
+              aria-label="Scroll ke halaman berikutnya"
+            >
+              <span class="details__scroll-cue-icon" aria-hidden="true"></span>
+              <span>Scroll</span>
+            </a>
           </div>
         </section>
 
-        <section class="event-details" id="jadwal-acara" aria-labelledby="schedule-title">
-          <p class="event-details__eyebrow">Dengan penuh rasa syukur</p>
-          <h2 id="schedule-title">Kami Mengundang Anda</h2>
-          <p class="event-details__date">30 Januari 2027</p>
-          <div class="event-details__events">
-            <article class="details__event">
-              <h3>Akad Nikah</h3>
-              <p>30 Januari 2027</p>
-              <p>08.00–09.30 WIB</p>
-            </article>
-            <article class="details__event">
-              <h3>Resepsi</h3>
-              <p>30 Januari 2027</p>
-              <p>10.00–14.00 WIB</p>
-              <p>Gedung Serbaguna, Jl. Mawar No. 10, Jakarta</p>
-            </article>
+        <section class="arrum-page" id="ayat-arrum" aria-label="Surat Ar-Rum ayat 21">
+          <img
+            class="arrum-page__flower arrum-page__flower--left"
+            src="assets/decor/decor-rose-red-border.png"
+            alt=""
+            aria-hidden="true"
+          >
+          <img
+            class="arrum-page__flower arrum-page__flower--right"
+            src="assets/decor/decor-rose-red-border.png"
+            alt=""
+            aria-hidden="true"
+          >
+          <div class="arrum-page__content">
+            <img
+              class="arrum-page__logo"
+              src="assets/decor/AL Logo.png"
+              alt="Monogram Adela dan Lino"
+            >
+            <div class="arrum-page__divider" aria-hidden="true"><span>❧</span></div>
+            <blockquote class="arrum-page__verse">
+              <p>
+                Di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia menciptakan
+                pasangan-pasangan untukmu dari (jenis) dirimu sendiri agar kamu
+                merasa tenteram kepadanya. Dia menjadikan di antaramu rasa cinta
+                dan kasih sayang. Sesungguhnya pada yang demikian itu benar-benar
+                terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.
+              </p>
+            </blockquote>
+            <p class="arrum-page__citation">~ Ar-Rum: 21 ~</p>
+            <div class="arrum-page__divider" aria-hidden="true"><span>❧</span></div>
           </div>
+          <img
+            class="arrum-page__bottom-border"
+            src="assets/decor/border-bottom-arrum.png"
+            alt=""
+            aria-hidden="true"
+          >
         </section>
       </div>
     </main>
+    <audio
+      id="background-music"
+      src="assets/song/Attack On Titan OST - Call of Silence.mp3"
+      loop
+      preload="auto"
+      hidden
+    ></audio>
   </body>
 </html>
