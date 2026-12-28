@@ -11,17 +11,49 @@ const openInvitationLink = document.querySelector(".cover__button");
 const backgroundMusic = document.querySelector("#background-music");
 const desktopLayout = window.matchMedia("(min-width: 1024px)");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const ornamentLayers = document.querySelectorAll(".details__ornament-layer");
 const namesMeasure = document.querySelector(".details__names-measure");
 const typedNames = document.querySelector(".details__names-typed");
+const introductionSection = document.querySelector("#perkenalan");
+const introductionFadeTargets = introductionSection.querySelectorAll(
+  ".introduction-page__heading, .introduction-profile__photo, .introduction-profile__name, .introduction-profile__full-name, .introduction-profile__parents, .introduction-profile__instagram",
+);
+const countdownEl = document.querySelector("#countdown");
+const countdownMessageEl = document.querySelector("#countdown-message");
+const countdownDaysEl = document.querySelector("#countdown-days");
+const countdownHoursEl = document.querySelector("#countdown-hours");
+const countdownMinutesEl = document.querySelector("#countdown-minutes");
+const countdownSecondsEl = document.querySelector("#countdown-seconds");
 const fullNames = namesMeasure.textContent;
 const nameCharacters = Array.from(fullNames);
+const weddingDate = new Date("2027-01-30T00:00:00+07:00").getTime();
 
 typedNames.textContent = "";
 
 document.documentElement.classList.add("invitation-locked");
 
-let parallaxFrame = 0;
+const updateCountdown = () => {
+  const distance = weddingDate - Date.now();
+
+  if (distance <= 0) {
+    countdownEl.hidden = true;
+    countdownMessageEl.hidden = false;
+    return;
+  }
+
+  const days = Math.floor(distance / 86400000);
+  const hours = Math.floor((distance % 86400000) / 3600000);
+  const minutes = Math.floor((distance % 3600000) / 60000);
+  const seconds = Math.floor((distance % 60000) / 1000);
+
+  countdownDaysEl.textContent = String(days);
+  countdownHoursEl.textContent = String(hours);
+  countdownMinutesEl.textContent = String(minutes);
+  countdownSecondsEl.textContent = String(seconds);
+};
+
+updateCountdown();
+window.setInterval(updateCountdown, 1000);
+
 let namesTypingTimer = 0;
 let namesTypingStarted = false;
 
@@ -52,7 +84,7 @@ const startTypingNames = () => {
     index += 1;
 
     if (index < nameCharacters.length) {
-      namesTypingTimer = window.setTimeout(typeNextCharacter, 45);
+      namesTypingTimer = window.setTimeout(typeNextCharacter, 50);
     } else {
       namesTypingTimer = 0;
       typedNames.classList.remove("is-typing");
@@ -62,41 +94,10 @@ const startTypingNames = () => {
   namesTypingTimer = window.setTimeout(typeNextCharacter, 450);
 };
 
-const updateFloralParallax = () => {
-  if (
-    reducedMotion.matches ||
-    !detailSection.classList.contains("details--visible") ||
-    parallaxFrame
-  ) {
-    return;
-  }
-
-  parallaxFrame = window.requestAnimationFrame(() => {
-    parallaxFrame = 0;
-
-    const viewportHeight = desktopLayout.matches
-      ? invitationPanel.clientHeight
-      : window.innerHeight;
-    const sectionRect = detailSection.getBoundingClientRect();
-    const distanceFromCenter =
-      sectionRect.top + sectionRect.height / 2 - viewportHeight / 2;
-    const offset = Math.max(-8, Math.min(8, distanceFromCenter * -0.015));
-
-    ornamentLayers.forEach((layer) => {
-      const direction = layer.classList.contains("details__ornament-layer--bottom")
-        ? -1
-        : 1;
-
-      layer.style.setProperty("--parallax-y", `${offset * direction}px`);
-    });
-  });
-};
-
 const revealDetails = () => {
   detailSection.classList.remove("details--pending");
   detailSection.classList.add("details--visible");
   startTypingNames();
-  updateFloralParallax();
 };
 
 const resetDetails = () => {
@@ -114,19 +115,22 @@ const resetDetails = () => {
     namesTypingStarted = false;
     typedNames.textContent = "";
   }
+};
 
-  if (parallaxFrame) {
-    window.cancelAnimationFrame(parallaxFrame);
-    parallaxFrame = 0;
-  }
+let introductionObserver;
 
-  ornamentLayers.forEach((layer) => layer.style.removeProperty("--parallax-y"));
+const revealIntroduction = () => {
+  introductionFadeTargets.forEach((target) => {
+    target.classList.add("is-visible");
+  });
+  introductionObserver?.disconnect();
 };
 
 const completeTypingForReducedMotion = (event) => {
   if (event.matches) {
     namesTypingStarted = true;
     finishTypingNames();
+    revealIntroduction();
   }
 };
 
@@ -190,9 +194,34 @@ if (reducedMotion.matches || !("IntersectionObserver" in window)) {
   arrumObserver.observe(arrumSection);
 }
 
-invitationPanel.addEventListener("scroll", updateFloralParallax, { passive: true });
-window.addEventListener("scroll", updateFloralParallax, { passive: true });
-window.addEventListener("resize", updateFloralParallax);
+if (reducedMotion.matches || !("IntersectionObserver" in window)) {
+  revealIntroduction();
+} else {
+  introductionFadeTargets.forEach((target) => {
+    target.classList.add("introduction-page__fade");
+  });
+
+  introductionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+        } else {
+          entry.target.classList.remove("is-visible");
+        }
+      });
+    },
+    {
+      root: desktopLayout.matches ? invitationPanel : null,
+      rootMargin: "0px 0px -12% 0px",
+      threshold: 0.15,
+    },
+  );
+
+  introductionFadeTargets.forEach((target) => {
+    introductionObserver.observe(target);
+  });
+}
 
 const scrollToDetails = () => {
   const scrollContainer = desktopLayout.matches
