@@ -51,6 +51,7 @@ body {
 .invitation-panel {
   position: relative;
   min-height: 100vh;
+  overflow-x: clip;
 }
 
 .cover {
@@ -207,13 +208,17 @@ body {
 
 .details {
   position: relative;
-  isolation: isolate;
   min-height: 100svh;
   padding: clamp(2rem, 5vh, 3.5rem) 1.25rem;
-  overflow: hidden;
+  overflow: visible;
   background-color: var(--color-primary);
   background-image:
-    linear-gradient(180deg, rgb(50 8 19 / 8%), rgb(50 8 19 / 18%)),
+    linear-gradient(
+      180deg,
+      rgb(50 8 19 / 8%) 0%,
+      rgb(50 8 19 / 18%) 80%,
+      rgb(42 7 16 / 45%) 100%
+    ),
     url("../assets/background/bg-darkrose.png");
   background-position: center;
   background-size: cover;
@@ -223,7 +228,7 @@ body {
 
 .details__ornament-layer {
   position: absolute;
-  z-index: 0;
+  z-index: 2;
   top: -1rem;
   left: -1rem;
   width: clamp(10rem, 40vw, 22rem);
@@ -248,9 +253,9 @@ body {
   display: block;
   width: 100%;
   height: auto;
-  transform: rotate(-2deg) scale(1.2);
-  transform-origin: top left;
-  animation: floral-sway 3s 500ms ease-in-out infinite alternate;
+  transform: rotate(-1deg) scale(1.2);
+  transform-origin: center;
+  animation: floral-sway 4s 500ms ease-in-out infinite alternate;
 }
 
 .details__content {
@@ -367,6 +372,16 @@ body {
   font-size: clamp(0.5rem, 2vw, 0.65rem);
   letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+.details__hashtag {
+  margin: 1rem 0 0;
+  color: var(--color-surface);
+  font-family: var(--font-accent);
+  font-size: 0.8rem;
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: 0.12em;
 }
 
 .details__countdown-divider {
@@ -510,6 +525,7 @@ body {
 .details--pending .details__names,
 .details--pending .details__date,
 .details--pending .details__countdown,
+.details--pending .details__hashtag,
 .details--pending .details__countdown-message {
   opacity: 0;
   transform: translateY(14px);
@@ -548,6 +564,7 @@ body {
 .details--visible .details__names,
 .details--visible .details__date,
 .details--visible .details__countdown,
+.details--visible .details__hashtag,
 .details--visible .details__countdown-message {
   animation: details-text-enter 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -561,6 +578,7 @@ body {
 }
 
 .details--visible .details__countdown,
+.details--visible .details__hashtag,
 .details--visible .details__countdown-message {
   animation-delay: 1.3s;
 }
@@ -1038,11 +1056,11 @@ body {
 
 @keyframes floral-sway {
   from {
-    transform: rotate(-2deg) scale(1.2);
+    transform: rotate(-1deg) scale(1.2);
   }
 
   to {
-    transform: rotate(4deg) scale(1.23);
+    transform: rotate(1deg) scale(1.2);
   }
 }
 
@@ -1173,16 +1191,15 @@ body {
 
 .arrum-page {
   position: relative;
-  isolation: isolate;
   display: grid;
   min-height: 100svh;
   place-items: center;
   padding: clamp(6.5rem, 12vh, 9rem) 1.25rem;
-  overflow: hidden;
+  overflow: visible;
   background-color: #2a0710;
   background-image:
-    radial-gradient(ellipse at 84% 58%, rgb(136 12 39 / 52%), transparent 56%),
-    linear-gradient(155deg, rgb(9 5 7 / 76%), rgb(77 4 23 / 38%)),
+    linear-gradient(180deg, rgb(42 7 16 / 45%) 0%, transparent 18%),
+    linear-gradient(180deg, rgb(50 8 19 / 8%), rgb(50 8 19 / 18%)),
     url("../assets/background/bg-darkrose.png");
   background-position: center;
   background-size: cover;
@@ -1191,28 +1208,29 @@ body {
 }
 
 .arrum-page__flower {
+  --flower-orientation: 0deg;
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   top: -0.25rem;
   width: clamp(13rem, 56%, 28rem);
   height: auto;
   pointer-events: none;
   user-select: none;
-  rotate: -2deg;
-  scale: 1.2;
-  animation: arrum-flower-sway 3s 500ms ease-in-out infinite alternate;
+  transform: rotate(var(--flower-orientation)) rotate(-1deg) scale(1.2);
+  transform-origin: center;
+  animation: arrum-flower-sway 4s 500ms ease-in-out infinite alternate;
 }
 
-.arrum-page__flower--top-right {
-  right: -0.25rem;
-  transform: scaleX(-1);
+.arrum-page__flower--top-left {
+  left: -2rem;
+  transform-origin: top left;
 }
 
-.arrum-page__flower--bottom-left {
+.arrum-page__flower--bottom-right {
+  --flower-orientation: 180deg;
   top: auto;
   bottom: -0.25rem;
-  left: -0.25rem;
-  transform: scaleY(-1);
+  right: -1rem;
 }
 
 .arrum-page__content {
@@ -1332,13 +1350,11 @@ body {
 
 @keyframes arrum-flower-sway {
   from {
-    rotate: -2deg;
-    scale: 1.2;
+    transform: rotate(var(--flower-orientation)) rotate(-1deg) scale(1.2);
   }
 
   to {
-    rotate: 4deg;
-    scale: 1.23;
+    transform: rotate(var(--flower-orientation)) rotate(1deg) scale(1.2);
   }
 }
 
@@ -1622,8 +1638,6 @@ body {
     opacity: 1 !important;
     translate: none !important;
     animation: none !important;
-    rotate: none !important;
-    scale: none !important;
   }
 
   .arrum-page--pending .arrum-page__logo,
@@ -1666,6 +1680,8 @@ body {
   .details--visible .details__date,
   .details--pending .details__countdown,
   .details--visible .details__countdown,
+  .details--pending .details__hashtag,
+  .details--visible .details__hashtag,
   .details--pending .details__countdown-message,
   .details--visible .details__countdown-message,
   .details--pending .details__divider span,
