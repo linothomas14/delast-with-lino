@@ -390,6 +390,63 @@
             </div>
           </div>
         </section>
+
+        <section
+          class="wishes-page"
+          id="ucapan"
+          aria-labelledby="wishes-title"
+        >
+          <div class="wishes-page__frame">
+            <header class="wishes-page__heading">
+              <p class="wishes-page__eyebrow">Buku Tamu</p>
+              <h2 class="wishes-page__title" id="wishes-title">Ucapan &amp; Doa</h2>
+              <p class="wishes-page__description">
+                Kirimkan doa dan ucapan terbaik untuk Adela dan Lino.
+              </p>
+            </header>
+
+            <form class="wishes-page__form" id="wishes-form">
+              <label class="wishes-page__field" for="wishes-name">
+                <span>Nama</span>
+                <input
+                  id="wishes-name"
+                  name="name"
+                  type="text"
+                  maxlength="80"
+                  autocomplete="name"
+                  required
+                >
+              </label>
+
+              <label class="wishes-page__field" for="wishes-message">
+                <span>Ucapan dan doa</span>
+                <textarea
+                  id="wishes-message"
+                  name="message"
+                  rows="4"
+                  maxlength="500"
+                  required
+                ></textarea>
+              </label>
+
+              <button class="wishes-page__submit" id="wishes-submit" type="submit" disabled>
+                Kirim Ucapan
+              </button>
+            </form>
+
+            <p class="wishes-page__feedback" id="wishes-feedback" role="status" aria-live="polite">
+              Menyiapkan buku ucapan...
+            </p>
+            <p class="wishes-page__list-status" id="wishes-list-status" aria-live="polite">
+              Memuat ucapan...
+            </p>
+            <ol
+              class="wishes-page__comments"
+              id="wishes-comments"
+              aria-label="Daftar ucapan terbaru"
+            ></ol>
+          </div>
+        </section>
       </div>
     </main>
     <audio
@@ -399,5 +456,6 @@
       preload="auto"
       hidden
     ></audio>
+    <script type="module" src="comments.js"></script>
   </body>
 </html>
